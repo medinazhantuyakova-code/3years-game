@@ -1,0 +1,313 @@
+:root{
+  --bg:#0b1020;
+  --shadow: rgba(0,0,0,.25);
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background: var(--bg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+}
+
+#app{
+  width:min(1100px, 98vw);
+  padding:14px;
+}
+
+.screen{
+  position:relative;
+  width:100%;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow: 0 18px 50px var(--shadow);
+}
+
+.screen-bg{
+  aspect-ratio: 16 / 9;
+  background-size: cover;
+  background-position: center;
+  background-repeat:no-repeat;
+  image-rendering: pixelated;
+}
+
+/* твои PNG */
+#screen1{ background-image: url("./assets/menu1.png"); }
+#screen2{ background-image: url("./assets/menu2.png"); }
+
+.hidden{ display:none !important; }
+
+.hint{
+  position:absolute;
+  left:50%;
+  bottom:18px;
+  transform:translateX(-50%);
+  padding:10px 14px;
+  background: rgba(0,0,0,.35);
+  color:#fff;
+  border-radius:14px;
+  font-weight:600;
+  backdrop-filter: blur(4px);
+}
+
+.soundBtn{
+  position:absolute;
+  left:50%;
+  top:18px;
+  transform:translateX(-50%);
+  width:auto;
+  padding:10px 14px;
+}
+
+.backBtn{
+  position:absolute;
+  left:14px;
+  top:14px;
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:14px;
+  cursor:pointer;
+  background: rgba(0,0,0,.35);
+  color:#fff;
+  font-size:22px;
+  backdrop-filter: blur(4px);
+}
+
+.introBox{
+  position:absolute;
+  right:24px;
+  bottom:22px;
+  width:min(440px, 92%);
+  background: rgba(0,0,0,.32);
+  color:#fff;
+  border-radius:18px;
+  padding:14px;
+  backdrop-filter: blur(4px);
+  animation: breathe 2.6s ease-in-out infinite;
+}
+
+.typeText{
+  min-height:92px;
+  white-space:pre-wrap;
+  line-height:1.35;
+  font-size:15px;
+}
+
+.pixelBtn{
+  margin-top:10px;
+  width:100%;
+  padding:12px 14px;
+  border:0;
+  border-radius:14px;
+  cursor:pointer;
+  font-weight:900;
+  letter-spacing:1px;
+  background:#ffffff;
+  color:#111;
+  transition: opacity .35s ease, transform .35s ease, filter .35s ease;
+}
+
+.pixelBtn.isHidden{
+  opacity:0;
+  transform: translateY(6px) scale(.98);
+  pointer-events:none;
+  filter: blur(.2px);
+}
+
+.smallBtn{
+  width:auto;
+  padding:10px 12px;
+  border-radius:12px;
+  font-size:12px;
+}
+
+.ghostBtn{
+  background: rgba(255,255,255,.75);
+}
+
+/* ================= GAME SCREEN ================= */
+#gameScreen{
+  padding:14px;
+  background: radial-gradient(circle at 20% 10%, rgba(255,255,255,.08), transparent 40%),
+              radial-gradient(circle at 80% 0%, rgba(255,255,255,.06), transparent 35%),
+              #0b1020;
+}
+
+.topHud{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+.hudPill{
+  color:#fff;
+  background: rgba(255,255,255,.12);
+  border-radius:999px;
+  padding:10px 12px;
+  backdrop-filter: blur(4px);
+  font-weight:600;
+}
+
+.hudRight{
+  display:flex;
+  gap:8px;
+}
+
+canvas{
+  width:100%;
+  height:auto;
+  border-radius:16px;
+  background: linear-gradient(180deg, #bfe4ff, #ffe3f1);
+  image-rendering: pixelated;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+}
+
+.controls{
+  margin-top:10px;
+  display:flex;
+  justify-content:space-between;
+  color: rgba(255,255,255,.75);
+  font-size:13px;
+}
+
+/* ✨ звездочки + облака */
+.screen-bg::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(circle, rgba(255,255,255,.95) 0 1px, transparent 2px) 10% 22%/220px 220px,
+    radial-gradient(circle, rgba(255,255,255,.85) 0 1px, transparent 2px) 55% 30%/260px 260px,
+    radial-gradient(circle, rgba(255,255,255,.90) 0 1px, transparent 2px) 78% 42%/240px 240px,
+    radial-gradient(circle, rgba(255,255,255,.80) 0 1px, transparent 2px) 30% 55%/300px 300px;
+  opacity:.06;
+  animation: twinkle 2.2s steps(2,end) infinite;
+  mix-blend-mode: screen;
+}
+
+.screen-bg::after{
+  content:"";
+  position:absolute;
+  inset:-20px;
+  pointer-events:none;
+  background:
+    radial-gradient(closest-side, rgba(255,255,255,.28), transparent 70%) 0% 18%/260px 160px,
+    radial-gradient(closest-side, rgba(255,255,255,.20), transparent 70%) 30% 10%/320px 190px,
+    radial-gradient(closest-side, rgba(255,255,255,.22), transparent 70%) 65% 16%/340px 200px,
+    radial-gradient(closest-side, rgba(255,255,255,.18), transparent 70%) 90% 22%/260px 160px;
+  filter: blur(1px);
+  opacity:.55;
+  animation: cloudsMove 18s linear infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes twinkle{
+  0%{opacity:.06}
+  50%{opacity:.22}
+  100%{opacity:.06}
+}
+@keyframes cloudsMove{
+  0%{ transform: translateX(-2%); }
+  100%{ transform: translateX(2%); }
+}
+@keyframes breathe{
+  0%{ transform: translateY(0px); }
+  50%{ transform: translateY(-2px); }
+  100%{ transform: translateY(0px); }
+}
+
+/* ================= QUIZ + FINAL ================= */
+#quizScreen, #finalScreen{
+  padding:14px;
+  background: linear-gradient(180deg, #1b2442, #0b1020);
+}
+
+.quizWrap{
+  color:#ffffff;
+  background: rgba(255,255,255,.08);
+  border-radius:18px;
+  padding:18px;
+  backdrop-filter: blur(6px);
+}
+
+.quizProgress{
+  opacity:.9;
+  margin-bottom:12px;
+  font-weight:800;
+  color:#ffffff;
+}
+
+.quizQuestion{
+  font-size:20px;
+  font-weight:900;
+  margin:12px 0 16px 0;
+  color:#ffffff;
+}
+
+.quizAnswers{
+  display:grid;
+  gap:12px;
+}
+
+.quizAnsBtn{
+  width:100%;
+  padding:14px 16px;
+  border:0;
+  border-radius:16px;
+  cursor:pointer;
+  font-weight:900;
+  background:#ffffff;
+  color:#111111;
+  transition: transform .15s ease, filter .15s ease;
+}
+
+.quizAnsBtn:hover{
+  transform: translateY(-2px);
+  filter: brightness(0.95);
+}
+
+.quizAnsBtn.good{ background: #8df5a6; color:#000; }
+.quizAnsBtn.bad{  background: #ffb3b3; color:#000; }
+
+.quizBottom{
+  display:flex;
+  gap:12px;
+  margin-top:16px;
+  flex-wrap:wrap;
+}
+
+.quizResult{
+  margin-top:10px;
+  font-weight:800;
+  color:#ffffff;
+}
+
+/* FINAL */
+.finalWrap{
+  text-align:center;
+}
+
+.finalHeart{
+  font-size:54px;
+  margin-bottom:8px;
+}
+
+.finalTitle{
+  font-size:28px;
+  font-weight:900;
+  margin-bottom:10px;
+}
+
+.finalText{
+  font-size:18px;
+  line-height:1.45;
+  opacity:.95;
+}

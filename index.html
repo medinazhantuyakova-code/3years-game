@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3 года ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- SCREEN 1 -->
+    <section id="screen1" class="screen screen-bg" aria-hidden="false">
+      <div class="hint">Нажми, чтобы продолжить</div>
+      <button id="soundBtn" class="pixelBtn soundBtn">🔊 Включить звук</button>
+    </section>
+
+    <!-- SCREEN 2 -->
+    <section id="screen2" class="screen screen-bg hidden" aria-hidden="true">
+      <div class="introBox">
+        <div id="typeText" class="typeText"></div>
+        <button id="playBtn" class="pixelBtn isHidden">PLAY</button>
+      </div>
+      <button id="backBtn" class="backBtn" title="Назад">←</button>
+    </section>
+
+    <!-- GAME -->
+    <section id="gameScreen" class="screen hidden" aria-hidden="true">
+      <div class="topHud">
+        <div id="hud" class="hudPill">—</div>
+        <div class="hudRight">
+          <button id="restartBtn" class="pixelBtn smallBtn">RESTART</button>
+          <button id="menuBtn" class="pixelBtn smallBtn ghostBtn">MENU</button>
+        </div>
+      </div>
+
+      <canvas id="game" width="1000" height="560"></canvas>
+
+      <div class="controls">
+        <span>Ты: ← → ↑</span>
+        <span>Он: A D W</span>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quizScreen" class="screen hidden" aria-hidden="true">
+      <div class="quizWrap">
+        <div id="quizProgress" class="quizProgress">—</div>
+        <div id="quizQuestion" class="quizQuestion">—</div>
+        <div id="quizAnswers" class="quizAnswers"></div>
+        <div id="quizResult" class="quizResult"></div>
+
+        <div class="quizBottom">
+          <button id="quizRestartBtn" class="pixelBtn smallBtn">Сыграть снова</button>
+          <button id="quizToMenuBtn" class="pixelBtn smallBtn ghostBtn">В меню</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section id="finalScreen" class="screen hidden" aria-hidden="true">
+      <div class="quizWrap finalWrap">
+        <div class="finalHeart">❤️</div>
+        <div class="finalTitle">3 года вместе</div>
+        <div class="finalText">
+          Спасибо тебе за любовь, заботу и тепло.<br/>
+          Я тебя очень люблю 💋
+        </div>
+
+        <div class="quizBottom" style="justify-content:center">
+          <button id="finalMenuBtn" class="pixelBtn smallBtn">В меню</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
